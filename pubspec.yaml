@@ -1,0 +1,369 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const BookApp());
+}
+
+class BookApp extends StatelessWidget {
+  const BookApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Myanmar Book App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        useMaterial3: true,
+      ),
+      home: const စတင်ဖတ်ရှုရန်(),
+    );
+  }
+}
+
+// စာအုပ်ဒေတာ ပုံစံ (Model)
+class Book {
+  final String title;
+  final String author;
+  final String category;
+  final Color coverColor;
+  final String content;
+
+  Book({
+    required this.title,
+    required this.author,
+    required this.category,
+    required this.coverColor,
+    required this.content,
+  });
+}
+
+// နမူနာ စာအုပ်စာရင်းများ
+final List<Book> sampleBooks = [
+  Book(
+    title: '2D အခန်း ၁',
+    author: 'အပျော်ဆော့ရန်သာ',
+    category: 'ကျေးဇူးတင်ပါတယ်',
+    coverColor: const Color(0xFF4ECDC4),
+    content: '''
+အခန်း (၁) - စိတ်၏ ငြိမ်းချမ်းခြင်း
+
+လူသားတိုင်းသည် နေ့စဉ်ဘဝတွင် စိန်ခေါ်မှုပေါင်းများစွာနှင့် ရင်ဆိုင်ကြုံတွေ့နေကြရသည်။ အရေးကြီးဆုံးအချက်မှာ ပြင်ပလောက၏ ရိုက်ခတ်မှုများထက် မိမိစိတ်တွင်းမှ တုံ့ပြန်ပုံပင် ဖြစ်သည်။
+
+စိတ်ကို တည်ငြိမ်အောင် ထားနိုင်သူသည် မည်သည့်အခက်အခဲကိုမဆို ကျော်လွှားနိုင်စွမ်း ရှိပါသည်။ နေ့စဉ် အချိန်အနည်းငယ်ပေး၍ စာဖတ်ခြင်းသည် စိတ်အာဟာရကို ဖြည့်တင်းပေးသည့် အကောင်းဆုံး နည်းလမ်းတစ်ခု ဖြစ်ပေသည်။
+    ''',
+  ),
+  Book(
+    title: 'နည်းပညာနှင့် အနာဂတ်ကမ္ဘာ',
+    author: 'ဒေါက်တာ ကျော်ဇင်',
+    category: 'နည်းပညာ',
+    coverColor: const Color(0xFF4A78D0),
+    content: '''
+အခန်း (၁) - ဉာဏ်ရည်တု (AI) ခေတ်သစ်
+
+ယနေ့ခေတ်တွင် နည်းပညာသည် အရှိန်အဟုန်ဖြင့် ပြောင်းလဲတိုးတက်လျက် ရှိသည်။ မိုဘိုင်းဖုန်းများမှတစ်ဆင့် ကမ္ဘာတစ်ဝန်းလုံးရှိ အသိပညာဗဟုသုတများကို လက်တစ်ကမ်းတွင် အလွယ်တကူ ရှာဖွေဖတ်ရှုနိုင်ပြီ ဖြစ်သည်။
+
+စာအုပ်စာပေများကို ဒစ်ဂျစ်တယ်စနစ် (E-Book) ဖြင့် ဖတ်ရှုခြင်းသည် သဘာဝပတ်ဝန်းကျင်ကို ထိန်းသိမ်းရာရောက်သကဲ့သို့ နေရာမရွေး အချိန်မရွေး သယ်ဆောင်သွားနိုင်သည့် အားသာချက်လည်း ရှိပါသည်။
+    ''',
+  ),
+  Book(
+    title: 'ပုံပြင်ထဲက ပုဂံ',
+    author: 'ခင်ခင်ထူး',
+    category: 'သမိုင်း / ရသ',
+    coverColor: const Color(0xFFE67E22),
+    content: '''
+အခန်း (၁) - ဧရာဝတီနှင့် ပုဂံမြေ
+
+နေဝင်ဆည်းဆာအချိန် ဧရာဝတီမြစ်ကမ်းနံဘေးမှ လှမ်းမျှော်ကြည့်လိုက်လျှင် ရှေးဟောင်းစေတီပုထိုးများသည် ရွှေရောင်တဝင်းဝင်းဖြင့် တင့်တယ်လှပနေသည်ကို တွေ့မြင်ရမည် ဖြစ်သည်။
+
+ပုဂံသည် မြန်မာတို့၏ ယဉ်ကျေးမှု၊ အနုပညာနှင့် ဗိသုကာလက်ရာများ စုဝေးရာ နှလုံးသည်းပွတ် နေရာတစ်ခု ဖြစ်ပါသည်။
+    ''',
+  ),
+];
+
+// ==========================================
+// ၁။ Start Screen (မူလ UI ဒီဇိုင်း)
+// ==========================================
+class StartScreen extends StatelessWidget {
+  const StartScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF4ECDC4),
+              Color(0xFF4A78D0),
+            ],
+          ),
+        ),
+        child: Center(
+          child: GestureDetector(
+            onTap: () {
+              // BookListScreen သို့ ကူးပြောင်းမည်
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const BookListScreen()),
+              );
+            },
+            child: Container(
+              width: 210,
+              height: 210,
+              decoration: BoxDecoration(
+                color: const Color(0xFF4970C6),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: const Color(0xFF283E70),
+                  width: 2.0,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.18),
+                    blurRadius: 12,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Stack(
+                  children: [
+                    Text(
+                      'Start\nApp',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.bold,
+                        height: 1.2,
+                        foreground: Paint()
+                          ..style = PaintingStyle.stroke
+                          ..strokeWidth = 3
+                          ..color = const Color(0xFFF39C12),
+                      ),
+                    ),
+                    const Text(
+                      'Start\nApp',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.bold,
+                        height: 1.2,
+                        color: Color(0xFFE67E22),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ==========================================
+// ၂။ Book List Screen (စာအုပ်စာရင်း စာမျက်နှာ)
+// ==========================================
+class BookListScreen extends StatefulWidget {
+  const BookListScreen({super.key});
+
+  @override
+  State<BookListScreen> createState() => _BookListScreenState();
+}
+
+class _BookListScreenState extends State<BookListScreen> {
+  List<Book> filteredBooks = sampleBooks;
+
+  void _searchBook(String query) {
+    setState(() {
+      filteredBooks = sampleBooks
+          .where((book) =>
+              book.title.toLowerCase().contains(query.toLowerCase()) ||
+              book.author.toLowerCase().contains(query.toLowerCase()))
+          .toList();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4F7FA),
+      appBar: AppBar(
+        title: const Text(
+          'စာအုပ်စင် (Library)',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        iconTheme: const IconThemeData(color: Colors.white),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF4ECDC4), Color(0xFF4A78D0)],
+            ),
+          ),
+        ),
+      ),
+      body: Column(
+        children: [
+          // စာအုပ်ရှာဖွေရန် Search Box
+          Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: TextField(
+              onChanged: _searchBook,
+              decoration: InputDecoration(
+                hintText: 'စာအုပ်အမည် သို့မဟုတ် စာရေးသူ ရှာရန်...',
+                prefixIcon: const Icon(Icons.search, color: Color(0xFF4A78D0)),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+          // စာအုပ်စာရင်း List
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              itemCount: filteredBooks.length,
+              itemBuilder: (context, index) {
+                final book = filteredBooks[index];
+                return Card(
+                  elevation: 2,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(12),
+                    leading: Container(
+                      width: 50,
+                      height: 70,
+                      decoration: BoxDecoration(
+                        color: book.coverColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.menu_book, color: Colors.white),
+                    ),
+                    title: Text(
+                      book.title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 6.0),
+                      child: Text('${book.author} • ${book.category}'),
+                    ),
+                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                    onTap: () {
+                      // စာဖတ်သည့် စာမျက်နှာသို့ သွားမည်
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ReaderScreen(book: book),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ==========================================
+// ၃။ Reader Screen (စာဖတ်သည့် စာမျက်နှာ)
+// ==========================================
+class ReaderScreen extends StatefulWidget {
+  final Book book;
+  const ReaderScreen({super.key, required this.book});
+
+  @override
+  State<ReaderScreen> createState() => _ReaderScreenState();
+}
+
+class _ReaderScreenState extends State<ReaderScreen> {
+  double _fontSize = 18.0;
+  bool _isDarkMode = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: _isDarkMode ? const Color(0xFF1E1E1E) : const Color(0xFFFDFBF7),
+      appBar: AppBar(
+        title: Text(
+          widget.book.title,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: _isDarkMode ? const Color(0xFF2C2C2C) : const Color(0xFF4A78D0),
+        foregroundColor: Colors.white,
+        actions: [
+          // စာလုံးသေးရန် ခလုတ်
+          IconButton(
+            icon: const Icon(Icons.text_decrease),
+            onPressed: () {
+              setState(() {
+                if (_fontSize > 14) _fontSize -= 2;
+              });
+            },
+          ),
+          // စာလုံးကြီးရန် ခလုတ်
+          IconButton(
+            icon: const Icon(Icons.text_increase),
+            onPressed: () {
+              setState(() {
+                if (_fontSize < 30) _fontSize += 2;
+              });
+            },
+          ),
+          // Dark / Light Mode ပြောင်းရန် ခလုတ်
+          IconButton(
+            icon: Icon(_isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            onPressed: () {
+              setState(() {
+                _isDarkMode = !_isDarkMode;
+              });
+            },
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'စာရေးသူ - ${widget.book.author}',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: _isDarkMode ? Colors.grey[400] : Colors.grey[700],
+              ),
+            ),
+            const Divider(height: 24),
+            Text(
+              widget.book.content,
+              style: TextStyle(
+                fontSize: _fontSize,
+                height: 1.8, // မြန်မာစာ ဖတ်ရလွယ်ကူစေရန် စာကြောင်းအကွာအဝေး
+                color: _isDarkMode ? Colors.white : Colors.black87,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
